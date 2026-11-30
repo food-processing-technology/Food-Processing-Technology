@@ -779,7 +779,7 @@ function home(){
   <div class="bento"><div class="tile t-hero" style="background-image:linear-gradient(180deg,rgba(8,45,22,.5),rgba(8,45,22,.12) 40%,rgba(8,45,22,.82)),url(${PHOTO})"><div class="bt" dir="ltr"><b>BATU</b><span>${UNI.en}</span></div><div class="hb"><span class="badge">${t.first}</span><h1 dir="ltr" style="text-align:start">Food Industry First Team</h1><p class="lead">${t.hero}</p>
     <div class="supervision" aria-label="الإشراف الأكاديمي">
       <span class="supervision-kicker">${L==="ar"?"تحت إشراف":"Under the supervision of"}</span>
-      <strong>${L==="ar"?"أ.م.د. أميرة جلال درويش":"Dr. Amira Darawish"}</strong>
+      <strong>${L==="ar"?"د. أميرة درويش":"Dr. Amira Darawish"}</strong>
       <span class="supervision-role">${L==="ar"?"رئيسة قسم تكنولوجيا التصنيع الغذائي":"Head of Food Manufacturing Technology Department"}</span>
     </div>
   </div></div>
@@ -815,7 +815,7 @@ function subject(s){
 function render(){
   document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
   document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
-  $("foot").textContent=T[L].foot;$("bn1").textContent=L==="ar"?UNI.ar:UNI.en;$("bn2").textContent=L==="ar"?UNI.dAr:UNI.dEn;$("logo").src=LOGO;
+  $("foot").innerHTML=`${esc(T[L].foot)}<div style="margin-top:6px;color:#e4c982;font-weight:600">${L==="ar"?"تصميم وإنشاء الموقع: سيف الدين وليد سيد (ليدر سكشن 2)":"Designed & Built by: Saif Alden Waleed Sayed (Section 2 Leader)"}</div>`;$("bn1").textContent=L==="ar"?UNI.ar:UNI.en;$("bn2").textContent=L==="ar"?UNI.dAr:UNI.dEn;$("logo").src=LOGO;
   const s=SUBJECTS.find(x=>x.id===location.hash.slice(1));
   s?subject(s):home();
   if(s)window.scrollTo(0,0);
@@ -827,10 +827,11 @@ render();
 
 // بيانات قادة الدفعة — أضف الأسماء داخل name عند توفرها
 const TEAM_LEADERS = {
+  creator: { name: "سيف الدين وليد سيد", role: "مصمم ومنشئ الموقع · ليدر سكشن 2" },
   batch: { name: "طارق علاء" },
   sections: [
     { section: "1", name: "أحمد عادل" },
-    { section: "2", name: "سيف الدين وليد" },
+    { section: "2", name: "سيف الدين وليد سيد" },
     { section: "3", name: "شهد عبدالعال" },
     { section: "4", name: "هنا أحمد" },
     { section: "5&6", name: "يوسف عمر" }
@@ -848,6 +849,11 @@ function renderTeamMenu(){
   const host = $("teamMenuContent");
   if(!host) return;
   host.innerHTML = `
+    <section class="team-role-card featured">
+      <div class="team-role-title"><span class="team-role-icon">💻</span> مصمم ومنشئ الموقع</div>
+      <p class="team-role-name" style="color:#fff4d8;font-weight:700">${esc(TEAM_LEADERS.creator.name)}</p>
+      <p class="team-role-name" style="margin-top:3px;font-size:12px;color:#d8bd78">ليدر سكشن 2</p>
+    </section>
     <section class="team-role-card featured">
       <div class="team-role-title"><span class="team-role-icon">♛</span> ليدر الدفعة</div>
       <p class="team-role-name">${esc(TEAM_LEADERS.batch.name)}</p>
